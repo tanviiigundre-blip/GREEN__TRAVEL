@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="max-width: 500px; margin: 0 auto;">
+    <div class="card">
+        <h2 style="text-align: center; color: #2c5530; margin-bottom: 2rem;">Create Account</h2>
+        
+        <form method="POST" style="display: flex; flex-direction: column; gap: 1.5rem;">
+            <div>
+                <label style="display: block; margin-bottom: 0.5rem; color: #333;">Username</label>
+                <input type="text" name="username" required 
+                       style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 1rem;">
+            </div>
+            
+            <div>
+                <label style="display: block; margin-bottom: 0.5rem; color: #333;">Email</label>
+                <input type="email" name="email" required 
+                       style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 1rem;">
+            </div>
+            
+            <div>
+                <label style="display: block; margin-bottom: 0.5rem; color: #333;">Password</label>
+                <input type="password" name="password" required 
+                       style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 1rem;">
+            </div>
+            
+            <button type="submit" class="btn" style="width: 100%;">Register</button>
+        </form>
+        
+        <p style="text-align: center; margin-top: 1.5rem;">
+            Already have an account? <a href="{{ url_for('login') }}" style="color: #4CAF50;">Login here</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

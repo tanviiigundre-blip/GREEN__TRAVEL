@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h2 style="text-align: center; color: #2c5530; margin-bottom: 2rem;">
+        CO2 Emissions for {{ distance }} km
+    </h2>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+        {% for vehicle, data in results.items() %}
+        <div style="border: 2px solid #eee; border-radius: 10px; padding: 1.5rem; 
+                   {% if data.co2 == min_co2 %}border-color: #4CAF50; background: #f8fff8;{% endif %}">
+            <div style="display: flex; justify-content: between; align-items: center; margin-bottom: 1rem;">
+                <h3 style="color: #2c5530; margin: 0;">
+                    {{ vehicle.replace('_', ' ').title() }}
+                </h3>
+                <span style="background: #4CAF50; color: white; padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.9rem;">
+                    {{ data.percentage }}%
+                </span>
+            </div>
+            
+            <div style="font-size: 1.5rem; font-weight: bold; color: #e74c3c; margin-bottom: 1rem;">
+                {{ data.co2 }} kg CO₂
+            </div>
+            
+            <div style="background: #ecf0f1; height: 10px; border-radius: 5px; overflow: hidden;">
+                <div style="background: {% if data.co2 == 0 %}#2ecc71{% else %}#e74c3c{% endif %}; 
+                            height: 100%; width: {{ data.percentage }}%;"></div>
+            </div>
+            
+            {% if data.co2 > 0 %}
+            <button onclick="saveRecord('{{ vehicle }}', {{ data.co2 }})" 
+                    class="btn" 
+                    style="width: 100%; margin-top: 1rem; background: {% if data.co2 == min_co2 %}#2ecc71{% else %}#3498db{% endif %};">
+                {% if data.co2 == min_co2 %}🌟 Best Choice{% else %}Save Record{% endif %}
+            </button>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+
+    <div style="text-align: center;">
+        <a href="{{ url_for('input_distance') }}" class="btn">Calculate Again</a>
+        <a href="{{ url_for('dashboard') }}" class="btn" style="background: linear-gradient(45deg, #667eea, #764ba2);">Back to Dashboard</a>
+    </div>
+</div>
+
+<script>
+    function saveRecord(vehicle, co2) {
+        fetch('/save_record', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                distance: {{ distance }},
+                vehicle: vehicle,
+                co2: co2
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert('Record saved successfully!');
+            }
+        });
+    }
+
+    // Find minimum CO2 emission (excluding zero emissions)
+    const results = {{ results|tojson }};
+    let minCo2 = Infinity;
+    for (const vehicle in results) {
+        if (results[vehicle].co2 > 0 && results[vehicle].co2 < minCo2) {
+            minCo2 = results[vehicle].co2;
+        }
+    }
+</script>
+{% endblock %}

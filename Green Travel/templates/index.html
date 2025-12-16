@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card" style="text-align: center; background: rgba(255,255,255,0.95);">
+    <h1 style="font-size: 3rem; color: #2c5530; margin-bottom: 1rem;">🌿 Travel Green</h1>
+    <p style="font-size: 1.2rem; color: #666; margin-bottom: 2rem;">
+        Calculate your carbon footprint and choose eco-friendly transportation options
+    </p>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin: 3rem 0;">
+        <div style="padding: 2rem; background: #f8f9fa; border-radius: 10px;">
+            <h3 style="color: #4CAF50; margin-bottom: 1rem;">🚗 Smart Calculation</h3>
+            <p>Calculate CO2 emissions for different vehicles</p>
+        </div>
+        <div style="padding: 2rem; background: #f8f9fa; border-radius: 10px;">
+            <h3 style="color: #4CAF50; margin-bottom: 1rem;">🌱 Eco Recommendations</h3>
+            <p>Get suggestions for environmentally friendly options</p>
+        </div>
+        <div style="padding: 2rem; background: #f8f9fa; border-radius: 10px;">
+            <h3 style="color: #4CAF50; margin-bottom: 1rem;">📊 Track Progress</h3>
+            <p>Monitor your carbon savings over time</p>
+        </div>
+    </div>
+
+    <div style="margin-top: 2rem;">
+        <a href="{{ url_for('register') }}" class="btn" style="margin-right: 1rem;">Get Started</a>
+        <a href="{{ url_for('login') }}" class="btn" style="background: linear-gradient(45deg, #667eea, #764ba2);">Login</a>
+    </div>
+</div>
+{% endblock %}

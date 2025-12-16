@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h1 style="color: #2c5530; margin-bottom: 2rem;">Your Carbon Analytics 📊</h1>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-bottom: 3rem;">
+        <div style="background: linear-gradient(45deg, #4CAF50, #45a049); color: white; padding: 2rem; border-radius: 15px; text-align: center;">
+            <h3>Total CO2 Saved</h3>
+            <p style="font-size: 2rem; font-weight: bold; margin: 1rem 0;">{{ total_co2 }} kg</p>
+            <p>Carbon Footprint</p>
+        </div>
+        
+        <div style="background: linear-gradient(45deg, #2196F3, #21b0f3); color: white; padding: 2rem; border-radius: 15px; text-align: center;">
+            <h3>Total Distance</h3>
+            <p style="font-size: 2rem; font-weight: bold; margin: 1rem 0;">{{ total_distance }} km</p>
+            <p>Traveled</p>
+        </div>
+        
+        <div style="background: linear-gradient(45deg, #FF9800, #ffb143); color: white; padding: 2rem; border-radius: 15px; text-align: center;">
+            <h3>Eco Score</h3>
+            <p style="font-size: 2rem; font-weight: bold; margin: 1rem 0;">
+                {% if total_co2 > 0 %}
+                    {{ (100 - (total_co2 / (total_distance * 0.2)) * 100)|round|int }}%
+                {% else %}
+                    100%
+                {% endif %}
+            </p>
+            <p>Environmental Impact</p>
+        </div>
+    </div>
+
+    <h2 style="color: #2c5530; margin-bottom: 1rem;">CO2 Distribution by Vehicle Type</h2>
+    <div style="background: white; padding: 2rem; border-radius: 10px; border: 2px solid #eee;">
+        {% if vehicle_stats %}
+            {% for vehicle, co2 in vehicle_stats.items() %}
+            <div style="margin-bottom: 1rem;">
+                <div style="display: flex; justify-content: between; margin-bottom: 0.5rem;">
+                    <span style="font-weight: bold; color: #333;">{{ vehicle.replace('_', ' ').title() }}</span>
+                    <span style="color: #e74c3c;">{{ co2|round(2) }} kg CO₂</span>
+                </div>
+                <div style="background: #ecf0f1; height: 20px; border-radius: 10px; overflow: hidden;">
+                    <div style="background: linear-gradient(45deg, #e74c3c, #c0392b); 
+                                height: 100%; width: {{ (co2 / total_co2 * 100) if total_co2 > 0 else 0 }}%;"></div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p style="text-align: center; color: #666; padding: 2rem;">No data available yet. <a href="{{ url_for('input_distance') }}" style="color: #4CAF50;">Start calculating!</a></p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

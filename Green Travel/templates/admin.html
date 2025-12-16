@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h1 style="color: #2c5530; margin-bottom: 2rem;">Admin Dashboard 👨‍💼</h1>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 3rem;">
+        <div style="background: linear-gradient(45deg, #9b59b6, #8e44ad); color: white; padding: 1.5rem; border-radius: 10px; text-align: center;">
+            <h3>Total Users</h3>
+            <p style="font-size: 2rem; font-weight: bold; margin: 0.5rem 0;">{{ users|length }}</p>
+        </div>
+        
+        <div style="background: linear-gradient(45deg, #e67e22, #d35400); color: white; padding: 1.5rem; border-radius: 10px; text-align: center;">
+            <h3>Total Records</h3>
+            <p style="font-size: 2rem; font-weight: bold; margin: 0.5rem 0;">{{ total_records }}</p>
+        </div>
+    </div>
+
+    <h2 style="color: #2c5530; margin-bottom: 1rem;">User Management</h2>
+    <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr style="background: #f8f9fa;">
+                    <th style="padding: 1rem; text-align: left;">ID</th>
+                    <th style="padding: 1rem; text-align: left;">Username</th>
+                    <th style="padding: 1rem; text-align: left;">Email</th>
+                    <th style="padding: 1rem; text-align: left;">Joined</th>
+                    <th style="padding: 1rem; text-align: left;">Admin</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr style="border-bottom: 1px solid #eee;">
+                    <td style="padding: 1rem;">{{ user.id }}</td>
+                    <td style="padding: 1rem;">{{ user.username }}</td>
+                    <td style="padding: 1rem;">{{ user.email }}</td>
+                    <td style="padding: 1rem;">{{ user.created_at.strftime('%Y-%m-%d') }}</td>
+                    <td style="padding: 1rem;">{% if user.is_admin %}✅{% else %}❌{% endif %}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

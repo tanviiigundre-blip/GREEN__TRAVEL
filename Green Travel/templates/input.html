@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 0 auto;">
+    <div class="card">
+        <h2 style="text-align: center; color: #2c5530; margin-bottom: 2rem;">Calculate Your CO2 Emissions</h2>
+        
+        <form method="POST" style="display: flex; flex-direction: column; gap: 1.5rem;">
+            <div>
+                <label style="display: block; margin-bottom: 0.5rem; color: #333; font-size: 1.1rem;">
+                    Enter Distance (in kilometers):
+                </label>
+                <input type="number" name="distance" step="0.1" min="0.1" required 
+                       placeholder="e.g., 10.5"
+                       style="width: 100%; padding: 15px; border: 2px solid #ddd; border-radius: 10px; font-size: 1.2rem; text-align: center;">
+            </div>
+            
+            <button type="submit" class="btn" style="width: 100%; font-size: 1.1rem;">
+                Calculate Emissions
+            </button>
+        </form>
+        
+        <div style="margin-top: 2rem; padding: 1.5rem; background: #f8f9fa; border-radius: 10px;">
+            <h3 style="color: #2c5530; margin-bottom: 1rem;">💡 Did You Know?</h3>
+            <p style="color: #666;">
+                Choosing public transportation or electric vehicles can reduce your carbon footprint by up to 80% compared to conventional cars!
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}
